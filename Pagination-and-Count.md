@@ -92,3 +92,7 @@ The proposal in the issue #3007 suggests considering the Range header post hoc, 
 >
 > It does not mix offset=1 with Range: 1-, it applies the
 > offset first and then the first position range value over the already offset query.
+
+[This comment](https://github.com/PostgREST/postgrest/issues/3007#issuecomment-1766266179) summarizes why this proposal seems to be moving in the right direction:
+
+> "Changing the URL actually changes the requested resource ("a list of 3" is a different thing from "a list of 5"), but using Range headers just "browses through the same resource"
