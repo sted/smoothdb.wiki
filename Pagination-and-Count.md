@@ -61,9 +61,34 @@ as [commented by Roy Fielding (!)](https://github.com/PostgREST/postgrest/issues
 
 ## Mixing `limit` and `offset` with the Range header
 
-PostgREST currently allows mixing of limit&offset with the Range heades, as noted in [Proposal to stop mixing limit and offset with the Range header](https://github.com/PostgREST/postgrest/issues/3007).
+PostgREST currently allows mixing of limit&offset with the Range heades, as noted in [Proposal to stop mixing limit and offset with the Range header #3007](https://github.com/PostgREST/postgrest/issues/3007).
 
 One could specify the offset with the first number in the range header and the limit with the query parameter.
 
-The Range header has precedence, anyway.
+Despite this, the Range header ultimately takes precedence over limit&offset query parameters.
 
+The proposal in the issue #3007 suggests considering the Range header post hoc, after potentially partitioning the call with limit and offset: 
+
+> The selected resource will now include limits and offsets, so the Range values will apply over that selected resource, e.g. this query:
+>
+> ```curl "http://localhost:3000/projects?select=id,name&offset=1" -H "Range: 1-"```
+>
+> Will no longer return
+>
+> ```
+> [{"id":2,"name":"Windows 10"},
+>  {"id":3,"name":"IOS"},
+>  {"id":4,"name":"OSX"},
+>  {"id":5,"name":"Orphan"}]
+> ```
+>
+> Instead, it will show:
+>
+> ```
+> [{"id":3,"name":"IOS"},
+>  {"id":4,"name":"OSX"},
+>  {"id":5,"name":"Orphan"}]
+> ```
+>
+> It does not mix offset=1 with Range: 1-, it applies the
+> offset first and then the first position range value over the already offset query.
