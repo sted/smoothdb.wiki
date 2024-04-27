@@ -28,6 +28,9 @@ Content-Range: 30-44/*
 
 It is possible to ask for open ranges like `Range: 10-`
 
+Here we collect some comments, issues and implementation notes related to pagination, count and range headers. 
+SmoothDB is not yet following in a strict way these notes.
+
 ## The Range header should be ignored for requests other than GET requests
 
 In PostgREST 11.0.0 the behaviour of the Range header changed sligthly:
@@ -44,6 +47,10 @@ However
 > a server MAY omit header fields for which a value is determined only while generating the content.
 [...]
 These minor inconsistencies are considered preferable to generating and discarding the content for a HEAD request, since HEAD is usually requested for the sake of efficiency.
+
+## Content-Range header
+
+In [Content-Range for INSERTs and UPDATEs](https://github.com/PostgREST/postgrest/issues/1089) I have reported some inconsistencies in the management of the header in response to POST and PATCH calls. On the other hand, the Content-Range header, as stated in RFC 7233, is only a feature of special partial responses, which are indicated by the status code 206 (Partial Content), which in turn can’t happen unless the request has a Range. So we should emit Content-Range on GET calls only.
 
 ## Compliant Range and Content-Range format
 
