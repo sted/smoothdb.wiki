@@ -16,4 +16,4 @@ The following is an informal roadmap, citing the most important feature that are
 
 ## 0.6
 
-* [[OpenAPI] 
+* OpenAPI support 
