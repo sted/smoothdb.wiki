@@ -59,4 +59,11 @@ Content-Range: items 0-19/*
 
 as [commented by Roy Fielding (!)](https://github.com/PostgREST/postgrest/issues/1089#issuecomment-515184613)
 
-## Mixin `limit` and `offset` with the `Range` header
+## Mixing `limit` and `offset` with the Range header
+
+PostgREST currently allows mixing of limit&offset with the Range heades, as noted in [Proposal to stop mixing limit and offset with the Range header](https://github.com/PostgREST/postgrest/issues/3007).
+
+One could specify the offset with the first number in the range header and the limit with the query parameter.
+
+The Range header has precedence, anyway.
+
