@@ -104,4 +104,8 @@ The proposal in the issue #3007 suggests considering the Range header post hoc, 
 
 > "Changing the URL actually changes the requested resource ("a list of 3" is a different thing from "a list of 5"), but using Range headers just "browses through the same resource"
 
-## 
+## Pagination implementation
+
+Pagination can be *easily* implemented using LIMIT and OFFSET directly in the produced SQL and this is also what PostgREST does.
+
+`limit` and `offset` query parameters are reflected exacly as is in the query language.
