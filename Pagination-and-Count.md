@@ -140,5 +140,12 @@ PostgREST documentation defines Count as follows
 
 > In order to obtain the total size of the table (such as when rendering the last page link in a pagination control), you can specify a Prefer: count=<value> header. The values can be exact, planned and estimated.
 
-From simple experiments, however, it turns out that the count is used to discover the number of elements that the query would return if it did not have limit, offset, and range header.
+From simple experiments, however, it turns out that the count is used to discover the number of elements that the query would return if it did not have limit, offset and Range header.
+
+If we consider, as we did in the paragraph 'Mixing limit and offset with the Range header', that the query parameters `limit` and `offset` contribute to defining the resource, and that the Range header is what defines the partition (the Partial Content), then one might also come to think that the count is relative to the GET call including limit and offset. 
+If this was the case, the standard way to do pagination would be through the Range header, in order to get the real total count.
+
+## Count implementation
+
+PostgREST implements three ways to get a count: exact, planned and estimated. Planned and estimated counts are used to get faster responses, at the expense of precision. For now, we will consider just count=exact.
 
