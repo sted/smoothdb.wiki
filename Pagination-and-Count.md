@@ -165,5 +165,15 @@ Content-Range: 0-99/*
 
 PostgREST implements three ways to get a count: exact, planned and estimated. Planned and estimated counts are used to get faster responses, at the expense of precision. For now, we will consider just count=exact.
 
+If there is no limit, offset or Range, the count can be implemented just counting the returned rows.
 
 > PostgREST implementation of the count feature is complicated by the fact that it transforms the result of a query into JSON on the PostgreSQL side. SmoothDB, on the other hand, translates the result into JSON internally and this normally makes it easier to know the number of elements in the response.
+
+If there is no OFFSET (or OFFSET is 0) and LIMIT is not 0, th count can be calculated with a query like
+
+```sql
+SELECT *, COUNT(*) OVER() AS _count FROM table WHERE ... LIMIT ...
+```
+
+
+
