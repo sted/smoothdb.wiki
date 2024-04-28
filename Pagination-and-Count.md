@@ -108,8 +108,29 @@ The proposal in the issue #3007 suggests considering the Range header post hoc, 
 
 Pagination can be *easily* implemented using LIMIT and OFFSET directly in the produced SQL and this is also what PostgREST does.
 
-`limit` and `offset` query parameters are reflected exacly as is in the query language.
+`limit` and `offset` query parameters are reflected exacly *as is* in the query language:
 
-The Range header (<RangeMin>:<RangeMax>) is translated as OFFSET := RangeMin and LIMIT := RangeMax - RangeMin + 1
+```
+OFFSET := offset 
 
-Currently SmoothDB gives precedence to the Range header. When the proposal from the previous paragraph is implemented, it will 
+LIMIT  := limit
+```
+
+The Range header (\<RangeMin\>:\<RangeMax\>) is translated as 
+
+```
+OFFSET := RangeMin 
+
+LIMIT  := RangeMax - RangeMin + 1
+```
+
+Currently SmoothDB gives precedence to the Range header. When the proposal from the previous paragraph is implemented, it will calculate the parameters like this:
+
+```
+OFFSET := offset + RangeMin
+
+LIMIT := RangeMax - (offset + RangeMin) + 1
+```
+
+with the constraint LIMIT >= 0
+
