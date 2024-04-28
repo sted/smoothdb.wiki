@@ -129,8 +129,16 @@ Currently SmoothDB gives precedence to the Range header. When the proposal from 
 ```
 OFFSET := offset + RangeMin
 
-LIMIT := RangeMax - (offset + RangeMin) + 1
+LIMIT  := RangeMax - (offset + RangeMin) + 1
 ```
 
 with the constraint LIMIT >= 0
+
+## Count
+
+PostgREST documentation defines Count as follows
+
+> In order to obtain the total size of the table (such as when rendering the last page link in a pagination control), you can specify a Prefer: count=<value> header. The values can be exact, planned and estimated.
+
+From simple experiments, however, it turns out that the count is used to discover the number of elements that the query would return if it did not have limit, offset, and range header.
 
