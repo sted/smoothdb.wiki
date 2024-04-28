@@ -21,7 +21,7 @@ Range: 30-44
 In both case the server will respond something like
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 206 OK
 Range-Unit: items
 Content-Range: 30-44/*
 ```
@@ -145,7 +145,25 @@ From simple experiments, however, it turns out that the count is used to discove
 If we consider, as we did in the paragraph 'Mixing limit and offset with the Range header', that the query parameters `limit` and `offset` contribute to defining the resource, and that the Range header is what defines the partition (the Partial Content), then one might also come to think that the count is relative to the GET call including limit and offset. 
 If this was the case, the standard way to do pagination would be through the Range header, in order to get the real total count.
 
+The count is returned as the last number in the Content-Range response header:
+
+```http
+HTTP/1.1 206 OK
+Range-Unit: items
+Content-Range: 0-99/1000
+```
+
+If the count is not explicitely requested an asterisk '*' is returned:
+
+```http
+HTTP/1.1 206 OK
+Range-Unit: items
+Content-Range: 0-99/*
+```
+
 ## Count implementation
 
 PostgREST implements three ways to get a count: exact, planned and estimated. Planned and estimated counts are used to get faster responses, at the expense of precision. For now, we will consider just count=exact.
 
+
+> PostgREST implementation of the count feature is complicated by the fact that it transforms the result of a query into JSON on the PostgreSQL side. SmoothDB, on the other hand, translates the result into JSON internally and this normally makes it easier to know the number of elements in the response.
