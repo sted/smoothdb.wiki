@@ -169,11 +169,31 @@ If there is no limit, offset or Range, the count can be implemented just countin
 
 > PostgREST implementation of the count feature is complicated by the fact that it transforms the result of a query into JSON on the PostgreSQL side. SmoothDB, on the other hand, translates the result into JSON internally and this normally makes it easier to know the number of elements in the response.
 
-If there is no OFFSET (or OFFSET is 0) and LIMIT is not 0, th count can be calculated with a query like
+If there is no OFFSET (or OFFSET is 0) and LIMIT is not 0, the count can be calculated with a query like
 
 ```sql
 SELECT *, COUNT(*) OVER() AS _count FROM table WHERE ... LIMIT ...
 ```
 
+If the previous contraints are not valid, meaning if the query might not return any rows, then it is necessary to create a more complex and general query, such as:
 
-
+```sql
+WITH Total AS (
+    SELECT COUNT(*) AS _count
+    FROM table
+),
+Data AS (
+    SELECT *
+    FROM table
+    LIMIT 10 OFFSET 1000
+),
+PseudoRow AS (
+    SELECT 1 AS Dummy -- This CTE creates a single dummy row
+)
+SELECT 
+    d.*, 
+    t._count
+FROM PseudoRow
+CROSS JOIN Total t
+LEFT JOIN Data d ON true; -- Left join ensures all data or nulls are returned
+```
