@@ -156,10 +156,12 @@ Content-Range: 0-99/1000
 If the count is not explicitely requested an asterisk '*' is returned:
 
 ```http
-HTTP/1.1 206 OK
+HTTP/1.1 200 OK
 Range-Unit: items
 Content-Range: 0-99/*
 ```
+
+Note that here the returned status would be 200 instead of 206, because the total count is not known and so the server cannot discern if this is a partial response.
 
 ## Count implementation
 
@@ -197,3 +199,12 @@ FROM PseudoRow
 CROSS JOIN Total t
 LEFT JOIN Data d ON true; -- Left join ensures all data or nulls are returned
 ```
+
+## Partial Content
+
+The rules to return 206 Partial Content:
+
+* `GET` method (in doubt for `HEAD`)
+* A `Range` header (and not with just offset or limit)
+* A `Prefer: count=exact` header (and planned or estimated)
+* RangeMax - RangeMin + 1 < count
