@@ -20,3 +20,5 @@ Furthermore the DLL requests, like normal requests, are now accepting the schema
 A couple of examples:
 
 * **CreateTable** will consider the field in the struct, the profile header and the default schema, in this order.
+* **UpdateTable**, which does not have an inpout struct, will consider the profile header and the default schema, in this order.
+
